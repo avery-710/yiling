@@ -1,0 +1,1851 @@
+@font-face {
+  font-family: LingSong;
+  src: url("/assets/serif.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: CG;
+  src: url("/assets/garamond.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+}
+:root {
+  --ink: #082c22;
+  --base: #02291e;
+  --ivory: #fffdf1;
+  --gold: #efdab0;
+  --song: LingSong, "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  --gutter: clamp(20px, 6.1vw, 105px);
+  color-scheme: dark;
+  background: var(--base);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft Yahei", system-ui, sans-serif;
+  color: var(--ivory);
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+p {
+  margin: 0;
+}
+button {
+  color: inherit;
+}
+img,
+svg,
+video {
+  display: block;
+}
+img {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+h1,
+h2 {
+  font-family: var(--song);
+  font-weight: 400;
+}
+em {
+  font-family: CG, "Times New Roman", serif;
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: 0;
+  color: var(--gold);
+}
+.wrap {
+  width: calc(100% - 2 * var(--gutter));
+  max-width: 1400px;
+  margin-inline: auto;
+  position: relative;
+}
+:where(header, section):focus {
+  outline: none;
+}
+::selection {
+  background: #eece94;
+  color: var(--ink);
+}
+/* Glisse draws the actual lens, rim, dispersion and pointer light.
+   Tune the tint only. Setting opacity on the button would also fade its content. */
+:root {
+  --tint-clear: rgb(195 235 221 / 0.16);
+  --tint-forest: rgb(1 44 33 / 0.21);
+  --tint-pearl: rgb(255 254 244 / 0.2);
+}
+.lg-button.optic,
+.lg-glass.channels {
+  --lg-glass: var(--tint-clear);
+  --lg-glass-active: rgb(208 246 231 / 0.28);
+  --lg-foreground: var(--ivory);
+  --lg-gain: 1.03;
+  --lg-blur: 1.45px;
+  --lg-saturate: 1.18;
+  --lg-glass-depth: 0.34;
+  --lg-glass-bend: 2.15;
+  --lg-glass-dispersion: 0.62;
+  --lg-rim-shine: 0.87;
+  --lg-edge: #fffde982;
+  --lg-field-outline: #fffdf26b;
+  --lg-field-inner: #f1fffc0d;
+  --lg-drop: #001c1538;
+  text-shadow: 0 1px 4px #00221666;
+}
+.lg-button.optic {
+  --lg-control-size: 47px;
+  --lg-control-font: 1rem;
+  --lg-control-pad: 21px;
+  letter-spacing: 0.08em;
+  font-weight: 400;
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1.25;
+}
+/* Fallback hairline until Glisse produces the full-perimeter bitmap. */
+.lg-button.optic.lg-glass,
+.lg-glass.channels {
+  box-shadow:
+    inset 0 0 8px var(--lg-field-inner),
+    0 0 0 0.5px var(--lg-field-outline),
+    0 4px 13px var(--lg-drop);
+  background-repeat: no-repeat;
+}
+.lg-button.optic.lg-glass[data-rim],
+.lg-glass.channels[data-rim] {
+  box-shadow:
+    inset 0 0 8px var(--lg-field-inner),
+    0 4px 13px var(--lg-drop);
+}
+/* Canvas mode already composites the same rim on .lg-drawn::after. */
+.lg-button.optic.lg-glass[data-rim][data-drawn],
+.lg-glass.channels[data-rim][data-drawn] {
+  background-image: none;
+}
+.lg-button.optic:focus-visible {
+  outline: 2px solid #dbb55e;
+  outline-offset: 4px;
+}
+.lg-button.optic.round {
+  --lg-control-size: 48px;
+  border-radius: 50%;
+  padding: 0;
+}
+.lg-button.optic.round > svg {
+  width: 23px;
+  height: 23px;
+}
+.optic.pearl {
+  --lg-glass: var(--tint-pearl);
+  --lg-glass-active: rgb(255 255 255 / 0.34);
+  --lg-foreground: var(--ink);
+  --lg-edge: #32533f3d;
+  --lg-field-inner: #ffffff26;
+  --lg-field-outline: #235d4a40;
+  --lg-drop: #1c503d28;
+  --lg-gain: 1.04;
+  --lg-rim-shine: 0.96;
+  text-shadow: 0 1px 3px #fff7;
+}
+.hero .actions .optic,
+.overlayContent .exit,
+.menuOptions .optic,
+.switchCover .optic {
+  --lg-glass: var(--tint-forest);
+  --lg-blur: 2.2px;
+}
+.flower {
+  display: inline-block;
+  flex: none;
+  line-height: 0;
+  touch-action: manipulation;
+}
+.flower img {
+  pointer-events: none;
+  transform-origin: 50% 50%;
+}
+/* The cover and the directory meet on the same sampled jade green. */
+.hero {
+  isolation: isolate;
+  background: var(--base);
+  height: clamp(580px, min(88svh, 64vw), 1100px);
+  position: relative;
+}
+.scene,
+.scene > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.scene {
+  z-index: -1;
+  overflow: hidden;
+}
+.scene .silk {
+  width: 65%;
+  height: auto;
+  top: -16%;
+  opacity: 0.43;
+}
+.scene .heroPhoto {
+  left: auto;
+  width: 76%;
+  object-fit: cover;
+  object-position: 50% 24%;
+}
+.edgeShade {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #02291e 24%,
+    rgba(2, 41, 30, 0.91) 29%,
+    rgba(2, 41, 30, 0.58) 40%,
+    rgba(2, 41, 30, 0.12) 55%,
+    transparent 65%
+  );
+  mask-image: linear-gradient(90deg, transparent 0%, #000 23%, #000 100%);
+}
+.headingShade {
+  background: linear-gradient(180deg, rgba(1, 22, 13, 0.47), rgba(1, 22, 13, 0) 22%);
+}
+.bottomShade {
+  background: linear-gradient(
+    0deg,
+    var(--base) 0%,
+    rgba(2, 41, 30, 0.94) 4%,
+    rgba(2, 41, 30, 0.67) 14%,
+    rgba(2, 41, 30, 0.22) 29%,
+    transparent 46%
+  );
+}
+.heroPanel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.heroPanel:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, #f4dbabac, #fbebbf4a);
+}
+nav,
+.actions,
+.wordmark,
+.identity h1,
+.indexHeading,
+.layoutSwitch,
+footer,
+.signature,
+.switchCover,
+.roles,
+.playerControls {
+  display: flex;
+  align-items: center;
+}
+nav {
+  justify-content: space-between;
+  padding-top: max(env(safe-area-inset-top), clamp(26px, 3.3vw, 55px));
+}
+.actions,
+.layoutSwitch {
+  gap: 12px;
+}
+.wordmark {
+  gap: 16px;
+  color: #fffdf4;
+  text-shadow: 0 1px 7px #0c130c75;
+}
+.wordmark img {
+  width: 48px;
+  height: 48px;
+  filter: drop-shadow(0 1px 4px #06190e44);
+}
+.wordmark span {
+  font-family: Arial, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  white-space: nowrap;
+}
+.identity {
+  padding-bottom: clamp(62px, 9.5svh, 140px);
+  color: var(--ivory);
+}
+.identity h1 {
+  gap: 0.24em;
+  white-space: nowrap;
+  font-size: clamp(5rem, 8vw, 9.4rem);
+  line-height: 1.14;
+  letter-spacing: 0.045em;
+  align-items: baseline;
+  text-shadow: 0 4px 28px #02231232;
+}
+h1 em {
+  font-size: 0.706em;
+}
+.roles {
+  font-size: clamp(1rem, 1.4vw, 1.4rem);
+  gap: 0.6em;
+  letter-spacing: 0.14em;
+  margin-top: 1.1em;
+}
+.motto {
+  margin: 0.55em 0 0 0.08em;
+  font-size: clamp(1.48rem, 2.35vw, 2.6rem);
+  line-height: 1.15;
+  text-shadow: 0 1px 6px #00241870;
+}
+.motto em {
+  letter-spacing: 0.015em;
+}
+.roles b {
+  font-size: 0.94em;
+  font-weight: 300;
+  opacity: 0.78;
+}
+.optic.intro {
+  --lg-control-size: 60px;
+  --lg-glass: var(--tint-clear);
+  --lg-glass-active: rgb(218 242 230 / 0.22);
+  --lg-field-inner: #ffffff16;
+  --lg-control-font: 1.06rem;
+  --lg-control-pad: 24px;
+  gap: 16px;
+  margin-top: clamp(32px, 4.8svh, 70px);
+  letter-spacing: 0.12em;
+}
+.intro > svg,
+.intro time,
+.soundbars {
+  color: var(--gold);
+}
+time {
+  font:
+    400 0.9rem Arial,
+    sans-serif;
+  letter-spacing: 0.075em;
+  font-variant-numeric: tabular-nums;
+}
+.soundbars {
+  height: 22px;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+}
+.soundbars i {
+  width: 1.6px;
+  border-radius: 4px;
+  background: currentColor;
+  opacity: 0.82;
+}
+@media (hover: hover) {
+  .intro:hover i {
+    animation: beat 0.6s infinite alternate;
+  }
+  .intro:hover i:nth-child(odd) {
+    animation-delay: -0.35s;
+  }
+  .intro:hover i:nth-child(3n) {
+    animation-delay: -0.47s;
+  }
+}
+@keyframes beat {
+  to {
+    transform: scaleY(0.45);
+  }
+}
+/* Category index */
+.works {
+  position: relative;
+  isolation: isolate;
+  background: #fff;
+  min-height: 50svh;
+}
+.jade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  z-index: -1;
+}
+.indexHeading {
+  justify-content: space-between;
+  padding: clamp(44px, 5.2vw, 84px) 0 clamp(32px, 3vw, 60px);
+}
+.indexHeading h2,
+.overlayContent h2 {
+  font-size: clamp(2rem, 3.5vw, 3.8rem);
+  letter-spacing: 0.07em;
+  line-height: 1.22;
+  white-space: nowrap;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+}
+.indexHeading h2 em,
+.overlayContent h2 em {
+  font-size: 0.76em;
+}
+.layoutSwitch .optic[aria-pressed="true"] {
+  --lg-glass: rgba(255, 251, 234, 0.28);
+  --lg-rim-shine: 0.84;
+  --lg-foreground: #ffebbc;
+  --lg-field-outline: #fff0cf;
+}
+.layoutSwitch .optic.round svg {
+  width: 20px;
+  height: 20px;
+}
+.directory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(22px, 2.2vw, 35px);
+  position: relative;
+}
+.optic.entry {
+  --lg-glass-depth: 0.21;
+  --lg-glass-bend: 2.1;
+  --pad: clamp(12px, 1vw, 18px);
+  justify-content: flex-start;
+  gap: clamp(16px, 2vw, 38px);
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  text-align: left;
+  padding: var(--pad);
+  border-radius: clamp(22px, 2vw, 32px);
+  white-space: normal;
+}
+.optic.entry.forest {
+  --lg-glass: var(--tint-forest);
+  --lg-glass-active: #00443459;
+}
+.thumb {
+  display: block;
+  width: 35%;
+  aspect-ratio: 1.42;
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  border-radius: calc(clamp(22px, 2vw, 32px) - var(--pad) * 0.68);
+  background: rgba(7, 43, 34, 0.12);
+}
+.thumb img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s cubic-bezier(0.22, 0.6, 0.23, 1);
+}
+@media (hover: hover) {
+  .entry:hover .thumb img {
+    transform: scale(1.055);
+  }
+  .entry:hover .expand {
+    transform: rotate(90deg);
+  }
+}
+.entryText {
+  display: block;
+  flex: 1;
+  letter-spacing: 0.055em;
+  min-width: 0;
+  font: 400 clamp(1.17rem, 1.78vw, 1.85rem) / 1.42 var(--song);
+}
+.entryText em {
+  display: block;
+  font-size: 0.84em;
+  line-height: 1.15;
+  margin-top: 0.38em;
+}
+.pearl em {
+  color: #375d4d;
+}
+.expand {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-right: clamp(6px, 1vw, 15px);
+  transition: transform 0.32s;
+  color: inherit;
+}
+.expand svg {
+  width: 23px;
+  height: 23px;
+  stroke-width: 1.35;
+}
+.gallery .entry {
+  flex-flow: row wrap;
+  align-content: flex-start;
+  gap: 18px 4px;
+  padding-bottom: 22px;
+}
+.gallery .thumb {
+  width: 100%;
+  aspect-ratio: 1.95;
+}
+.gallery .entryText {
+  padding-left: 12px;
+}
+.gallery .entryText em {
+  margin-top: 0.1em;
+}
+.gallery .expand {
+  align-self: center;
+}
+footer {
+  color: var(--ink);
+  margin-top: clamp(54px, 6vw, 91px);
+  padding: 32px 0 max(56px, env(safe-area-inset-bottom));
+  border-top: 1px solid #10473942;
+  justify-content: space-between;
+}
+.signature {
+  gap: 12px;
+}
+.signature img {
+  width: 37px;
+  filter: brightness(0) saturate(100%) invert(21%) sepia(9%) saturate(2706%) hue-rotate(112deg);
+}
+.signature em {
+  color: var(--ink);
+  font-size: 2rem;
+}
+.optic.back {
+  --lg-control-size: 46px;
+  --lg-control-font: 0.95rem;
+  --lg-glass: #bbd4cb3b;
+  --lg-field-outline: #466d6036;
+}
+/* Horizontal comp cards: the caption, frame and controls share one grid. */
+.cardBook {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  grid-template-areas: "title photo" "caption photo" "controls photo";
+  align-content: center;
+  padding-block: clamp(52px, 5.7vw, 90px);
+  column-gap: clamp(22px, 4vw, 66px);
+}
+.cardBook .indexHeading {
+  grid-area: title;
+  align-self: end;
+  padding: 0;
+}
+.cardBook h2 {
+  flex-direction: column;
+  gap: 0.18em;
+}
+.cardBook .cardPreview {
+  grid-area: photo;
+  min-width: 0;
+  touch-action: pan-y pinch-zoom;
+  align-self: center;
+}
+.cardBook .cardFrame {
+  --lg-glass: var(--tint-clear);
+  --lg-glass-active: rgb(230 251 238 / 0.2);
+  --lg-glass-depth: 0.15;
+  --lg-glass-bend: 2;
+  --frame-pad: clamp(9px, 1vw, 15px);
+  --rounding: clamp(22px, 2vw, 32px);
+  border-radius: var(--rounding);
+  height: auto;
+  width: 100%;
+  padding: var(--frame-pad);
+  touch-action: pan-y pinch-zoom;
+  cursor: zoom-in;
+  vertical-align: top;
+}
+.cardFrame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: contain;
+  border-radius: calc(var(--rounding) - var(--frame-pad));
+  pointer-events: none;
+}
+.cardCaption {
+  grid-area: caption;
+  align-self: center;
+  display: flex;
+  gap: 1.1em;
+  align-items: center;
+  font: 400 clamp(1rem, 1.45vw, 1.4rem) / 1.4 var(--song);
+  letter-spacing: 0.08em;
+  padding-block: 1.4em;
+}
+.cardName {
+  display: inline-flex;
+  gap: 0.55em;
+  align-items: baseline;
+  white-space: nowrap;
+}
+.cardName em,
+.bookMode .cover h2 .cardName em {
+  font-size: 1.12em;
+}
+.count {
+  display: flex;
+  gap: 0.7em;
+  align-items: center;
+  font:
+    400 0.86rem Arial,
+    sans-serif;
+  letter-spacing: 0.08em;
+  color: #f0dfbe;
+}
+.count i {
+  width: clamp(24px, 3vw, 48px);
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+.cardNav {
+  grid-area: controls;
+  display: flex;
+  gap: 12px;
+  align-self: start;
+}
+.cardNav .round {
+  --lg-glass: var(--tint-clear);
+}
+.cardNav .optic.round > svg {
+  width: 19px;
+  height: 19px;
+}
+.sectionBlock {
+  position: relative;
+}
+.sectionBlock::before {
+  content: "";
+  display: block;
+  height: 1px;
+  background: linear-gradient(90deg, #f4dbaba6, #fff3d648);
+}
+#works {
+  padding-bottom: clamp(48px, 5.2vw, 84px);
+}
+#works h2 {
+  text-shadow: 0 1px 12px #06332880;
+}
+#beyond h2 {
+  color: var(--ink);
+}
+#beyond h2 em {
+  color: #386350;
+}
+#beyond::before {
+  background: linear-gradient(90deg, #12453165, #12453126);
+}
+.works::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 5%, #00291f33 24%, #00291f77 34%, transparent 48%);
+}
+.jade {
+  z-index: -2;
+}
+@media (min-width: 1000px) {
+  #beyond .directory {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #beyond .entry:not(.gallery .entry) {
+    gap: clamp(8px, 1.15vw, 22px);
+  }
+  #beyond .entryText {
+    font-size: clamp(1.18rem, 1.5vw, 1.65rem);
+  }
+  #beyond .thumb {
+    aspect-ratio: 1.42;
+  }
+  #beyond .gallery .thumb {
+    aspect-ratio: 1.62;
+  }
+  #beyond .expand {
+    margin-right: 4px;
+  }
+}
+@media (min-width: 761px) and (max-width: 999px) {
+  .cardBook {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+  }
+  .cardCaption {
+    gap: 0.48em;
+    align-items: start;
+    flex-direction: column;
+  }
+  .count {
+    gap: 0.5em;
+  }
+}
+/* Overlays */
+.veil {
+  max-width: 100%;
+  max-height: 100dvh;
+  padding: 0;
+  margin: auto;
+  overflow: auto;
+  border-radius: 32px;
+  border: none;
+  width: min(90vw, 500px);
+  background: #032719;
+  color: var(--ivory);
+  box-shadow: 0 22px 110px #00150852;
+}
+.veil::backdrop {
+  background: #000e09aa;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.veil[open] {
+  animation: appear 0.26s ease-out;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.overlayContent {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.wash {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+  z-index: -1;
+  filter: brightness(0.76);
+}
+.overlayContent .exit {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  z-index: 4;
+  --lg-glass: var(--tint-forest);
+}
+.menuOptions {
+  padding: 40px 28px 30px;
+  display: grid;
+  gap: 14px;
+}
+.menuOptions .wordmark {
+  margin: 0 0 18px;
+}
+.menuOptions .wordmark img {
+  width: 36px;
+  height: 36px;
+}
+.menuOptions .wordmark span {
+  font-size: 1rem;
+}
+.menuOptions .optic {
+  justify-content: space-between;
+  --lg-control-size: 60px;
+  --lg-control-font: 1.12rem;
+  --lg-glass: var(--tint-forest);
+}
+.menuOptions em {
+  font-size: 1.27rem;
+}
+.aboutCard {
+  padding: 0 0 40px;
+  text-align: center;
+}
+.aboutCard > img {
+  width: 100%;
+  height: min(52dvh, 110vw, 480px);
+  object-fit: cover;
+  object-position: 50% 55%;
+  mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+}
+.aboutCard h2,
+.aboutCard .roles {
+  justify-content: center;
+}
+.aboutCard h2 {
+  position: relative;
+  margin-top: -0.43em;
+}
+.aboutCard .roles {
+  font-size: 1rem;
+  margin-top: 14px;
+}
+.aboutCard .intro {
+  margin-top: 25px;
+}
+.introMode {
+  width: min(92vw, 47dvh, 460px);
+  border-radius: 24px;
+}
+.player {
+  position: relative;
+}
+.player video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9/16;
+  object-fit: cover;
+  background: #0b251a;
+}
+.playerControls {
+  position: absolute;
+  inset: auto 0 0;
+  gap: 12px;
+  padding: 46px 16px 18px;
+  background: linear-gradient(transparent, #020d0990);
+}
+.playerControls .optic {
+  --lg-glass: var(--tint-forest);
+}
+.playerControls time {
+  text-shadow: 0 1px 5px black;
+}
+.progress {
+  flex: 1;
+  background: #ffffff55;
+  border-radius: 5px;
+  height: 3px;
+  overflow: hidden;
+}
+.progress span {
+  background: var(--gold);
+  height: 100%;
+  display: block;
+  transition: width 0.22s linear;
+}
+.coverMode {
+  width: min(92vw, 850px);
+}
+.cover {
+  padding: 68px 26px 26px;
+  text-align: center;
+}
+.coverStage {
+  height: min(54dvh, 570px);
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  touch-action: pan-y pinch-zoom;
+  position: relative;
+}
+.coverArt {
+  position: absolute;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 15px;
+  animation: appear 0.3s ease-out;
+  object-fit: contain;
+}
+.cover h2 {
+  font-size: clamp(1.35rem, 3.6vw, 2.25rem);
+  justify-content: center;
+  margin: 24px 0 22px;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.switchCover {
+  gap: 18px;
+  justify-content: center;
+}
+.switchCover .optic {
+  --lg-control-pad: 30px;
+  --lg-glass: var(--tint-forest);
+}
+.bookMode {
+  width: min(96vw, 146dvh, 1510px);
+  border-radius: 24px;
+}
+.bookMode .cover {
+  padding: 70px 14px 18px;
+  display: grid;
+  gap: 16px;
+}
+.bookMode .coverStage {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+}
+.bookMode .coverArt {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+}
+.bookMode .cover h2 {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 0.8em;
+  margin: 0;
+  font-size: clamp(1.1rem, 2.35vw, 1.7rem);
+}
+.bookMode .cover h2 em {
+  font-size: 0.86em;
+}
+.bookMode .optic.magnify {
+  position: absolute;
+  left: 16px;
+  top: 14px;
+  z-index: 4;
+}
+.bookMode .magnified .coverStage {
+  display: block;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-x pan-y pinch-zoom;
+  height: min(63dvh, 950px);
+  aspect-ratio: auto;
+  border-radius: 10px;
+  scrollbar-width: thin;
+}
+.bookMode .magnified .coverArt {
+  position: static;
+  width: clamp(960px, 165%, 2304px);
+  height: auto;
+  aspect-ratio: 16/9;
+  border-radius: 0;
+  max-width: none;
+  max-height: none;
+}
+@media (min-width: 1700px) {
+  .hero .wrap {
+    max-width: 1620px;
+  }
+}
+@media (max-width: 999px) {
+  .wrap {
+    width: 90%;
+  }
+  .hero {
+    height: clamp(570px, 75vw, 745px);
+  }
+  .scene .heroPhoto {
+    width: 76%;
+    object-position: 50% 26%;
+  }
+  .identity h1 {
+    font-size: 8.5vw;
+  }
+  .directory {
+    gap: 17px;
+  }
+  .entryText {
+    font-size: 1.1rem;
+  }
+  .entryText em {
+    font-size: 1rem;
+  }
+  .optic.entry {
+    --pad: 10px;
+    gap: 12px;
+  }
+  .expand {
+    margin-right: 4px;
+  }
+  .expand svg {
+    width: 18px;
+  }
+  .gallery .thumb {
+    aspect-ratio: 1.45;
+  }
+}
+@media (max-width: 760px) {
+  .hero {
+    height: clamp(525px, 155vw, 1000px);
+  }
+  .wrap {
+    width: 88.5%;
+  }
+  .scene .heroPhoto {
+    width: 100%;
+    height: 86.02%;
+    object-position: 50% 26%;
+  }
+  .edgeShade,
+  .scene .silk,
+  nav .deskOnly {
+    display: none;
+  }
+  .headingShade {
+    background: linear-gradient(
+      180deg,
+      rgba(0, 20, 12, 0.5),
+      rgba(0, 15, 11, 0.12) 15%,
+      transparent 31%
+    );
+  }
+  .bottomShade {
+    background: linear-gradient(
+      0deg,
+      #02291e 0%,
+      #02291e 14%,
+      rgba(2, 41, 30, 0.94) 19%,
+      rgba(2, 41, 30, 0.81) 24%,
+      rgba(2, 41, 30, 0.57) 30%,
+      rgba(2, 41, 30, 0.23) 39%,
+      transparent 48%
+    );
+  }
+  nav {
+    padding-top: max(20px, calc(env(safe-area-inset-top) + 10px));
+  }
+  .wordmark {
+    gap: 10px;
+  }
+  .wordmark img {
+    width: clamp(32px, 10vw, 46px);
+    height: auto;
+  }
+  .wordmark span {
+    font-size: clamp(0.86rem, 4.1vw, 1.2rem);
+    letter-spacing: 0.23em;
+  }
+  .actions {
+    gap: 8px;
+  }
+  .lg-button.optic {
+    --lg-control-pad: 16px;
+    --lg-control-size: 44px;
+    --lg-control-font: 0.96rem;
+  }
+  .lg-button.optic.round {
+    --lg-control-size: 44px;
+  }
+  .lg-button.optic.round > svg {
+    width: 21px;
+    height: 21px;
+  }
+  .identity {
+    padding-bottom: clamp(29px, 7vw, 50px);
+  }
+  .identity h1 {
+    font-size: clamp(3.25rem, 16.3vw, 6.65rem);
+    gap: 0.24em;
+    line-height: 1.19;
+  }
+  .identity h1 em {
+    font-size: 0.71em;
+  }
+  .motto {
+    font-size: clamp(1.38rem, 6.1vw, 1.9rem);
+    margin-top: 0.48em;
+  }
+  .roles {
+    font-size: clamp(1.04rem, 4.4vw, 1.4rem);
+    margin-top: clamp(12px, 3.8vw, 25px);
+  }
+  .lg-button.optic.intro {
+    --lg-control-size: clamp(50px, 13vw, 62px);
+    --lg-control-pad: 19px;
+    gap: 13px;
+    font-size: 1rem;
+    margin-top: clamp(22px, 6.9vw, 46px);
+  }
+  .intro time {
+    font-size: 0.84rem;
+  }
+  .intro > svg {
+    width: 18px;
+    height: 18px;
+  }
+  .soundbars {
+    gap: 2px;
+  }
+  .soundbars i {
+    width: 1.5px;
+  }
+  .indexHeading {
+    padding: 36px 0 26px;
+  }
+  .cardBook {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "title controls" "photo photo" "caption caption";
+    gap: 0 6px;
+    padding: 33px 0 34px;
+  }
+  .cardBook .indexHeading {
+    align-self: center;
+  }
+  .cardBook h2 {
+    flex-direction: row;
+    gap: 0.4em;
+    font-size: clamp(1.38rem, 6.9vw, 2.45rem);
+  }
+  .cardBook h2 em {
+    font-size: 0.66em;
+  }
+  .cardNav {
+    gap: 7px;
+    align-self: center;
+  }
+  .cardBook .cardPreview {
+    margin-top: 22px;
+  }
+  .cardBook .optic.cardFrame {
+    --frame-pad: clamp(7px, 2.15vw, 12px);
+    --rounding: clamp(17px, 5vw, 24px);
+  }
+  .cardCaption {
+    padding: 16px 3px 0;
+    justify-content: space-between;
+    font-size: clamp(1rem, 4.3vw, 1.3rem);
+  }
+  .count i {
+    width: 38px;
+  }
+  .works::before {
+    background: linear-gradient(180deg, transparent 4%, #01291d30 14%, #01291d66 23%, transparent 38%);
+  }
+  #works {
+    padding-bottom: 38px;
+  }
+  .bookMode .cover {
+    padding: 66px 6px 18px;
+  }
+  .bookMode .coverArt {
+    border-radius: 6px;
+  }
+  .bookMode {
+    width: 98vw;
+  }
+  .bookMode .exit {
+    right: 11px;
+    top: 11px;
+  }
+  .bookMode .optic.magnify {
+    left: 11px;
+    top: 11px;
+  }
+  .indexHeading h2 {
+    font-size: clamp(1.6rem, 7.45vw, 2.45rem);
+    gap: 0.45em;
+  }
+  .layoutSwitch {
+    gap: 7px;
+  }
+  .layoutSwitch .optic.round svg {
+    width: 18px;
+  }
+  .directory {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(17px, 4.8vw, 24px);
+  }
+  .optic.entry {
+    --pad: clamp(9px, 2.9vw, 15px);
+    gap: clamp(12px, 4.3vw, 25px);
+    border-radius: 23px;
+  }
+  .thumb {
+    width: 34%;
+    aspect-ratio: 1.18;
+    border-radius: 14px;
+  }
+  .expand {
+    margin-right: 3px;
+  }
+  .expand svg {
+    width: 20px;
+  }
+  .entryText {
+    font-size: clamp(1.02rem, 4.8vw, 1.45rem);
+    letter-spacing: 0.035em;
+  }
+  .entryText em {
+    font-size: clamp(0.98rem, 4.25vw, 1.28rem);
+    margin-top: 0.4em;
+  }
+  .directory.gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .gallery .entry {
+    gap: 12px 0;
+    --pad: 9px;
+    padding-bottom: 18px;
+    flex-direction: column;
+    justify-content: start;
+    flex-wrap: nowrap;
+    align-items: stretch;
+  }
+  .gallery .thumb {
+    aspect-ratio: 1.04;
+  }
+  .gallery .entryText {
+    font-size: clamp(0.98rem, 4.1vw, 1.24rem);
+    padding: 0 3px;
+    line-height: 1.35;
+  }
+  .gallery .entryText em {
+    font-size: 0.94rem;
+  }
+  .gallery .expand {
+    position: absolute;
+    top: 17px;
+    right: 14px;
+    color: white;
+    filter: drop-shadow(0 1px 3px #000a);
+  }
+  footer {
+    padding-top: 25px;
+    margin-top: 45px;
+  }
+  .signature {
+    gap: 8px;
+  }
+  .signature img {
+    width: 32px;
+  }
+  .signature em {
+    font-size: 1.75rem;
+  }
+  .menuOptions .optic {
+    --lg-control-size: 55px;
+    --lg-control-font: 1.04rem;
+  }
+  .cover {
+    padding: 69px 14px 23px;
+  }
+  .coverStage {
+    height: min(49dvh, 75vw);
+  }
+  .coverArt {
+    border-radius: 12px;
+  }
+  .switchCover .optic {
+    --lg-control-pad: 24px;
+  }
+}
+@media (orientation: landscape) and (max-height: 570px) {
+  .bookMode {
+    width: 100vw;
+    border-radius: 0;
+    margin: auto;
+    background: transparent;
+  }
+  .bookMode .cover {
+    display: flex;
+    justify-content: center;
+    padding: 0 66px 0 0;
+  }
+  .bookMode .coverStage {
+    width: min(calc(100vw - 66px), 176dvh);
+    height: 99dvh;
+  }
+  .bookMode .cover h2 {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .bookMode .switchCover {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .bookMode .switchCover .optic {
+    padding: 0;
+    font-size: 0.8rem;
+    width: 47px;
+    letter-spacing: 0;
+  }
+  .bookMode .exit {
+    top: 10px;
+    right: 10px;
+  }
+  .bookMode .optic.magnify {
+    left: auto;
+    right: 10px;
+    top: 68px;
+  }
+  .bookMode .magnified .coverStage {
+    height: 99dvh;
+  }
+  .bookMode .coverArt {
+    border-radius: 0;
+  }
+  .veil .aboutCard > img {
+    height: 84dvh;
+  }
+}
+@media (max-width: 370px) {
+  .cardBook h2 {
+    flex-direction: column;
+    gap: 0.15em;
+  }
+  .cardBook .indexHeading h2 em {
+    font-size: 0.8em;
+  }
+  .wordmark {
+    gap: 7px;
+  }
+  .wordmark span {
+    font-size: 0.8rem;
+  }
+  .actions {
+    gap: 6px;
+  }
+  .identity h1 {
+    font-size: 16.1vw;
+  }
+  .lg-button.optic.intro {
+    gap: 10px;
+  }
+  .lg-button.optic {
+    --lg-control-pad: 13px;
+  }
+  .indexHeading h2 {
+    font-size: 1.48rem;
+  }
+  .indexHeading h2 em {
+    font-size: 0.71em;
+  }
+  .entryText {
+    font-size: 1rem;
+    letter-spacing: 0;
+  }
+  .entryText em {
+    font-size: 0.95rem;
+  }
+  .expand svg {
+    width: 16px;
+  }
+  .layoutSwitch {
+    gap: 6px;
+  }
+  .directory.gallery {
+    gap: 10px;
+  }
+  .menuOptions {
+    padding-inline: 18px;
+  }
+  .switchCover .optic {
+    --lg-control-pad: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Section pages share the home page stone, turned towards the title. */
+.inner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #faf8ef;
+  --length: 100%;
+}
+.inner .stone,
+.inner::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: var(--length);
+  z-index: -2;
+  pointer-events: none;
+}
+.inner .stone {
+  transform: scaleX(-1);
+  mask-image: linear-gradient(#000 82%, transparent);
+}
+.inner::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    #021f1873 0%,
+    #01372721 20%,
+    #00352485 42%,
+    #01443280 51%,
+    transparent 73%
+  );
+}
+.page-words,
+.page-motion,
+.page-theatre,
+.page-stream,
+.page-immersive,
+.page-dance {
+  --length: max(100%, 950px);
+}
+.inner.divided::before {
+  background: linear-gradient(
+    180deg,
+    #02271955,
+    #002b1b38 20%,
+    #003927c4 43%,
+    #003225a3 49%,
+    #eefff547 56%,
+    transparent 86%
+  );
+}
+.inner.page-lens,
+.inner.page-other {
+  --length: min(100%, 1700px);
+}
+.inside {
+  max-width: 985px;
+  width: 90%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+.page-words .inside,
+.page-motion .inside,
+.page-other .inside {
+  max-width: 740px;
+}
+.inside nav {
+  padding-top: max(env(safe-area-inset-top), clamp(17px, 3vw, 40px));
+}
+.inside .wordmark {
+  gap: 10px;
+}
+.inside .wordmark img {
+  width: clamp(28px, 4vw, 38px);
+  height: auto;
+}
+.inside .wordmark span {
+  font-size: clamp(0.9rem, 1.6vw, 1.1rem);
+  letter-spacing: 0.3em;
+}
+.inside header {
+  margin: clamp(29px, 5vw, 65px) 0 0;
+  border-bottom: 1px solid #f4dfacac;
+  padding: 0 0 clamp(17px, 2.3vw, 28px);
+}
+.inside h1 {
+  font-size: clamp(2.25rem, 10.6vw, 4.65rem);
+  letter-spacing: 0.08em;
+  line-height: 1.22;
+  outline: 0;
+  text-shadow: 0 2px 10px #06251855;
+}
+.inside h1 em {
+  font-size: 0.62em;
+  line-height: 1.03;
+  display: block;
+  margin: 0.05em 0 0 0.04em;
+}
+.collection {
+  padding: clamp(18px, 2.7vw, 34px) 0 clamp(50px, 7vw, 88px);
+}
+.inside footer {
+  margin-top: auto;
+  padding: 18px 0 max(23px, env(safe-area-inset-bottom));
+}
+.inside .signature img {
+  width: 28px;
+}
+.inside .signature em {
+  font-size: 1.5rem;
+}
+.inside .optic.back {
+  --lg-control-size: 40px;
+  --lg-control-pad: 21px;
+  --lg-control-font: 0.9rem;
+}
+.chapter h2 {
+  font-size: clamp(1.45rem, 4vw, 2.15rem);
+  letter-spacing: 0.06em;
+  display: flex;
+  align-items: baseline;
+  gap: 0.52em;
+  margin-bottom: 14px;
+}
+.chapter h2 em {
+  font-size: 0.74em;
+}
+.chapter.light {
+  color: var(--ink);
+  margin-top: clamp(28px, 4.5vw, 46px);
+  border-top: 1px solid #16403362;
+  padding-top: clamp(18px, 2.8vw, 32px);
+}
+.chapter.light em {
+  color: #285347;
+}
+.projects,
+.essays,
+.motionList,
+.prints,
+.documents {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(12px, 1.4vw, 18px);
+}
+.inside .optic.slab,
+.inside .optic.print {
+  display: flex;
+  width: 100%;
+  height: auto;
+  border-radius: clamp(15px, 2vw, 21px);
+  --lg-glass: var(--tint-forest);
+  --lg-glass-active: #0b443555;
+  --lg-drop: #001b1730;
+}
+.inside .optic.slab {
+  min-height: 62px;
+  gap: clamp(12px, 1.5vw, 20px);
+  justify-content: flex-start;
+  padding: 10px 16px;
+  font: 400 clamp(1.1rem, 2.3vw, 1.4rem) / 1.52 var(--song);
+  text-align: left;
+  letter-spacing: 0.035em;
+  white-space: normal;
+}
+.inside .optic.slab.pearl {
+  --lg-glass-active: #fffcf356;
+  --lg-gain: 1.02;
+  --lg-glass: var(--tint-pearl);
+}
+.inside .optic.project {
+  padding: 9px 15px 9px 10px;
+  min-height: 70px;
+}
+.slab > svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.45;
+}
+/* Glisse may temporarily append a copy to pre-render a press. Anchor
+   trailing icons to their label, irrespective of that transient child. */
+.slab > span + svg,
+.slab > small {
+  margin-left: auto;
+}
+.still {
+  flex: none;
+  position: relative;
+  width: clamp(78px, 22vw, 120px);
+  aspect-ratio: 1.64;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #d9e6cd2e;
+}
+.still img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+  transition: transform 0.55s;
+}
+.tinyPlay {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid #fffc;
+  border-radius: 50%;
+  color: #fffced;
+  background: #00332752;
+  flex: none;
+}
+.tinyPlay svg {
+  width: 12px;
+  height: 12px;
+}
+.still .tinyPlay {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  backdrop-filter: blur(5px);
+}
+.inside .optic.essay {
+  padding: 14px 16px;
+}
+.essay .phrase {
+  display: inline-block;
+  max-width: 100%;
+  text-wrap: balance;
+}
+.essays,
+.motionList {
+  gap: 18px;
+}
+.inside .optic.network {
+  gap: 18px;
+  min-height: clamp(60px, 7vw, 80px);
+  padding-inline: 20px;
+}
+.network > svg:first-child {
+  width: 28px;
+  height: 28px;
+  stroke-width: 1.45;
+}
+.network[disabled] {
+  opacity: 1;
+  cursor: default;
+}
+.network small {
+  color: #f7eacf;
+  font: 400 0.9rem system-ui;
+  letter-spacing: 0.06em;
+}
+/* One native Glass owns the entire perimeter. Its Glisse child controls
+   use the within state, with only the separators inside the shared lens. */
+.lg-glass.channels[data-variant="clear"] {
+  border-radius: clamp(15px, 2vw, 21px);
+  overflow: hidden;
+  --lg-glass-clear: var(--tint-forest);
+  --lg-glass-depth: 0.16;
+  --lg-blur: 1.4px;
+  --lg-rim-lit: along;
+  --lg-rim-shine: 0.9;
+  --lg-glass-bend: 2;
+}
+.channels .optic.slab.lg-glass[data-within] {
+  --lg-within: transparent;
+  --lg-within-active: #ecfff31c;
+  --lg-rim-shine: 0;
+  --lg-field-outline: transparent;
+  --lg-edge: transparent;
+  --lg-glass: transparent;
+  --lg-glass-active: #ecfff31c;
+  box-shadow: none;
+  border-radius: 0;
+  outline-offset: -4px;
+  margin: 0;
+  position: relative;
+}
+.channels .optic.slab.lg-glass[data-within]:is(:active, [data-pressed]) {
+  background-color: var(--lg-within-active);
+}
+.channels .optic.slab.lg-glass[data-within]:focus-visible {
+  outline-color: var(--gold);
+}
+@media (hover: hover) {
+  .channels .optic.slab.lg-glass[data-within]:hover {
+    background-color: #edfff40f;
+  }
+}
+.network[aria-expanded] > span + svg {
+  transition: transform 0.28s;
+}
+.network[aria-expanded="true"] > span + svg {
+  transform: rotate(180deg);
+}
+#clips .optic.clip {
+  min-height: 54px;
+  padding: 11px 20px;
+  gap: 18px;
+  font-size: clamp(1rem, 2vw, 1.18rem);
+}
+#clips .clip::before {
+  content: "";
+  position: absolute;
+  inset: 0 19px auto;
+  height: 1px;
+  background: #faebbc60;
+  pointer-events: none;
+}
+#clips .tinyPlay {
+  width: 28px;
+  height: 28px;
+  border-color: #fff9;
+  background: transparent;
+}
+.page-motion::before,
+.page-words::before,
+.page-theatre::before,
+.page-dance::before {
+  background: linear-gradient(
+    180deg,
+    #021f1840 0%,
+    #00322159 24%,
+    #002d20a8 46%,
+    #063b2e99 52%,
+    transparent 74%
+  );
+}
+.prints {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(9px, 1.6vw, 18px);
+}
+.inside .optic.print {
+  padding: 4px;
+  overflow: hidden;
+  --lg-glass: #ffffff27;
+  min-width: 0;
+}
+.print img {
+  width: 100%;
+  display: block;
+  pointer-events: none;
+  border-radius: clamp(11px, calc(2vw - 4px), 17px);
+  transition: transform 0.5s;
+}
+.prints img {
+  aspect-ratio: 1.19;
+  object-fit: cover;
+}
+.prints .print:last-child:nth-child(odd) {
+  grid-column: 1/-1;
+}
+.prints .print:last-child:nth-child(odd) img {
+  aspect-ratio: 2.25;
+  object-position: 50% 48%;
+}
+.documents {
+  gap: 24px;
+}
+.documents .optic.print {
+  padding: 8px;
+}
+.documents img {
+  height: auto;
+  object-fit: contain;
+}
+.coverMode {
+  width: min(95vw, 1100px);
+}
+.coverMode .coverStage {
+  height: min(64dvh, 760px);
+  width: 100%;
+}
+.coverMode .coverArt {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.coverMode video.coverArt {
+  background: #020c09;
+  max-height: 100%;
+  touch-action: auto;
+}
+.coverMode .coverStage:has(video) {
+  height: auto;
+  aspect-ratio: 16/9;
+  max-height: 62dvh;
+}
+.coverMode .cover h2 {
+  font-size: clamp(1.1rem, 2.4vw, 1.6rem);
+  margin: 17px 0 0;
+  white-space: normal;
+  line-height: 1.45;
+  gap: 4px;
+}
+.coverMode .switchCover {
+  margin-top: 14px;
+}
+.coverMode .optic.magnify {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 4;
+}
+.coverMode .magnified .coverStage {
+  overflow: auto;
+  display: block;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+.coverMode .magnified .coverArt {
+  position: static;
+  width: 190%;
+  max-width: none;
+  height: auto;
+  max-height: none;
+}
+@media (hover: hover) {
+  .project:hover img {
+    transform: scale(1.05);
+  }
+  .project > svg {
+    transition: transform 0.4s;
+  }
+  .project:hover > svg {
+    transform: rotate(90deg);
+  }
+}
+@media (min-width: 761px) {
+  .projects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .inside .optic.project {
+    min-height: 84px;
+  }
+  .page-emcee .chapter.light .projects,
+  .page-dance .projects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .inner .stone {
+    object-fit: fill;
+  }
+  .prints {
+    max-width: 850px;
+    margin: auto;
+  }
+}
+@media (max-width: 760px) {
+  .inside nav .optic.round {
+    --lg-control-size: 40px;
+  }
+  .inside .optic.project {
+    font-size: clamp(1rem, 4.45vw, 1.25rem);
+  }
+  .inside .optic.slab.essay {
+    font-size: clamp(1.05rem, 4.7vw, 1.3rem);
+  }
+  .inside .optic.project > svg {
+    width: 17px;
+  }
+  .inside .optic.project .still {
+    width: 24%;
+  }
+  .inside .optic.print {
+    border-radius: 15px;
+  }
+  .coverMode .cover {
+    padding: 70px 8px 18px;
+  }
+  .coverMode .coverStage {
+    height: min(58dvh, 132vw);
+  }
+  .coverMode .coverArt {
+    border-radius: 9px;
+  }
+  .coverMode .coverStage:has(video) {
+    height: auto;
+  }
+}
+@media (max-width: 370px) {
+  .inside .optic.project {
+    padding: 8px;
+    gap: 9px;
+  }
+  .inside .optic.slab {
+    letter-spacing: 0;
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "yi-ling-jade",
+  "version": "1.1.0",
+  "private": true,
+  "description": "壹零 · Yi Ling — personal portfolio",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node scripts/test-rim.mjs && npm run build && node test.cjs"
+  },
+  "dependencies": {
+    "glisse": "1.0.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.1.0",
+    "jsdom": "26.1.0",
+    "vite": "^7.3.0"
+  }
+}
