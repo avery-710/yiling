@@ -1,0 +1,41 @@
+name: Deploy to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch media parts
+        run: |
+          base="https://jade-transfer-55536844666a.compassionateporpoise32.chatgpt.site/487723e725bf"
+          for i in 1 2 3; do curl -fsSL -o /tmp/part-$i.zip "$base/part-$i.zip"; done
+          mkdir -p /tmp/parts
+          for i in 1 2 3; do unzip -oq /tmp/part-$i.zip -d /tmp/parts; done
+          cp -r /tmp/parts/yi-ling-continuous-glass/public/. public/
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
